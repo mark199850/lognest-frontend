@@ -26,7 +26,7 @@ function routeToLogin() {
 <template>
   <v-row>
     <v-col class="col" cols="auto">
-      <v-card class="elevation-12 rounded-lg pa-4">
+      <v-card class="elevation-12 rounded-lg pa-4 mt-10">
         <v-card-item>
           <v-card-title primary-title> Register </v-card-title>
         </v-card-item>

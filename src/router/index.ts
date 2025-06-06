@@ -37,13 +37,15 @@ const routes: RouteRecordRaw[] = [
       {
         path: "/dashboard",
         name: "Dashboard",
+        meta: { requiresAuth: true },
         component: () => import("../views/Dashboard.vue"),
       },
-      // {
-      //   path: "/settings",
-      //   name: "Settings",
-      //   component: () => import("../views/Settings.vue"),
-      // },
+      {
+        path: "/clients",
+        name: "Clients",
+        meta: { requiresAuth: true },
+        component: () => import("../views/Clients.vue"),
+      },
     ],
   },
   {
@@ -62,7 +64,7 @@ const router = createRouter({
 // Navigation guard for protected routes
 router.beforeEach((to, from, next) => {
   const isAuthenticated = localStorage.getItem("token") !== null;
-
+  console.log(isAuthenticated);
   if (to.meta.requiresAuth && !isAuthenticated) {
     // Redirect to login if trying to access a protected route
     next({ name: "Register" });

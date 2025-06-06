@@ -16,19 +16,16 @@ function login() {
 }
 
 function routeToRegister() {
-  userStore.login(email.value, password.value);
-  if (userStore.isAuthenticated) {
-    router.push("./register");
-  }
+  router.push("/register");
 }
 </script>
 
 <template>
   <v-row>
     <v-col class="col" cols="auto">
-      <v-card class="elevation-12 rounded-lg pa-4">
+      <v-card class="elevation-12 rounded-lg pa-4 mt-14">
         <v-card-item>
-          <v-card-title primary-title> Register </v-card-title>
+          <v-card-title primary-title>Login</v-card-title>
         </v-card-item>
 
         <v-card-item>
