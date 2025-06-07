@@ -1,0 +1,67 @@
+// Import your custom settings first
+@use "./settings.scss";
+
+// Then import all Vuetify styles with those settings applied
+@use "vuetify";
+
+.v-card-title {
+  align-self: center !important;
+}
+
+.v-card {
+  padding: 16px !important;
+}
+
+.v-field {
+  border-radius: 15px !important;
+  border: none !important;
+
+  // Remove outline
+  .v-field__outline {
+    display: none !important;
+  }
+
+  // Remove underline
+  .v-field__underline {
+    display: none !important;
+  }
+
+  // Remove any remaining border elements
+  &::before,
+  &::after {
+    display: none !important;
+  }
+}
+
+.v-field__input {
+  border-bottom: none !important;
+}
+
+.v-input {
+  border: none !important;
+}
+
+// Remove underline from text fields globally
+.v-text-field .v-field__outline {
+  display: none !important;
+}
+
+// Remove focus underline animation
+.v-text-field .v-field__outline--focused {
+  display: none !important;
+}
+
+// Remove the bottom border line specifically
+.v-field__field {
+  border-bottom: none !important;
+}
+
+.custom-elevation {
+  box-shadow: -1px 6px 26px -18px rgba(0, 0, 0, 0.59) !important;
+  -webkit-box-shadow: -1px 6px 26px -18px rgba(0, 0, 0, 0.59) !important;
+  -moz-box-shadow: -1px 6px 26px -18px rgba(0, 0, 0, 0.59) !important;
+}
+
+header.v-toolbar {
+  border-radius: 24px 24px 0 0;
+}

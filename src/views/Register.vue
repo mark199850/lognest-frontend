@@ -2,6 +2,8 @@
 import { ref } from "vue";
 import useUserState from "../store/user";
 import { useRouter } from "vue-router";
+import Card from "../components/card.vue";
+import LogoComponent from "../components/LogoComponent.vue";
 
 const router = useRouter();
 const userStore = useUserState();
@@ -24,64 +26,56 @@ function routeToLogin() {
 </script>
 
 <template>
-  <v-row>
-    <v-col class="col" cols="auto">
-      <v-card class="elevation-12 rounded-lg pa-4 mt-10">
-        <v-card-item>
-          <v-card-title primary-title> Register </v-card-title>
-        </v-card-item>
-
-        <v-card-item>
-          <v-form @submit.prevent="register">
-            <v-row>
-              <v-col cols="12">
-                <v-text-field
-                  name="email"
-                  label="E-mail"
-                  v-model="email"
-                  required
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="12">
-                <v-text-field
-                  type="password"
-                  label="Password"
-                  v-model="password"
-                  required
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12">
-                <v-text-field
-                  type="password"
-                  label="Password again"
-                  v-model="password"
-                  required
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row align="center" justify="center">
-              <v-col cols="auto">
-                <v-btn
-                  class="rounded-lg"
-                  size="large"
-                  color="primary"
-                  type="submit"
-                  >Register</v-btn
-                >
-              </v-col>
-              <v-col cols="auto">
-                <a color="primary" @click="routeToLogin"
-                  >I already have an account
-                </a>
-              </v-col>
-            </v-row>
-          </v-form>
-        </v-card-item>
-      </v-card>
-    </v-col>
-  </v-row>
+  <LogoComponent></LogoComponent>
+  <Card title="Register" type="dialog" :elevation="0" class="rounded-xl">
+    <v-form @submit.prevent="register">
+      <v-row>
+        <v-col cols="12">
+          <v-text-field
+            name="email"
+            label="E-mail"
+            v-model="email"
+            required
+          ></v-text-field>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col cols="12">
+          <v-text-field
+            type="password"
+            label="Password"
+            v-model="password"
+            required
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12">
+          <v-text-field
+            type="password"
+            label="Password again"
+            v-model="password"
+            required
+          ></v-text-field>
+        </v-col>
+      </v-row>
+      <v-row align="center" justify="center">
+        <v-col cols="auto">
+          <v-btn
+            class="rounded-lg"
+            elevation="0"
+            size="large"
+            color="primary"
+            type="submit"
+            >Register</v-btn
+          >
+        </v-col>
+        <v-col cols="auto">
+          <a color="primary" @click="routeToLogin"
+            >I already have an account
+          </a>
+        </v-col>
+      </v-row>
+    </v-form>
+  </Card>
 </template>
 
 <style lang="scss">

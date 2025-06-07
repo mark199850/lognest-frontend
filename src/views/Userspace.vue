@@ -15,13 +15,25 @@ onBeforeMount(() => {
 onUpdated(() => {
   currentPage.value = router.currentRoute.value.name?.toString();
 });
+
+import { useTheme } from "vuetify";
+
+const theme = useTheme();
+
+function toggleTheme() {
+  theme.global.name.value = theme.global.current.value.dark
+    ? "lightCustom"
+    : "darkCustom";
+}
 </script>
 
 <template>
-  <router-view />
-
-  <v-app-bar location="bottom" elevation="12">
+  <v-main>
+    <router-view />
+  </v-main>
+  <v-app-bar class="bg-primary" location="bottom" elevation="12">
     <v-col cols="10">
+      <!-- <v-btn @click="toggleTheme">toggle theme</v-btn>-->
       <v-app-bar-title
         class="app-bar-title ml-1 text-h4 text-left font-weight-bold"
         >{{ currentPage }}</v-app-bar-title
@@ -36,28 +48,33 @@ onUpdated(() => {
         <template v-slot:activator="{ props: activatorProps }">
           <v-fab
             class="speed-dial-button"
+            color="primary"
             v-bind="activatorProps"
             size="large"
-            icon="mdi-dots-vertical"
+            icon="mdi-menu"
             variant="flat"
           ></v-fab>
         </template>
 
         <v-btn
           key="1"
-          class="text-h5 my-1 pa-2 h-5"
+          class="text-h5 mb-6 mt-1 pa-2 h-5 bg-primary"
           @click="navigate('./dashboard')"
         >
           Dashboard<v-icon class="mx-2" icon="mdi-view-dashboard"></v-icon>
         </v-btn>
         <v-btn
           key="2"
-          class="text-h5 my-1 pa-2 h-5"
+          class="text-h5 my-1 pa-2 h-5 bg-primary"
           @click="navigate('./clients')"
           >Clients</v-btn
         >
-        <v-btn key="3" class="text-h5 my-1 pa-2 h-5">userspace page 3</v-btn>
-        <v-btn key="4" class="text-h5 my-1 pa-2 h-5">userspace page 4</v-btn>
+        <v-btn key="3" class="text-h5 my-1 pa-2 h-5 bg-primary"
+          >userspace page 3</v-btn
+        >
+        <v-btn key="4" class="text-h5 my-1 pa-2 h-5 bg-primary"
+          >userspace page 4</v-btn
+        >
       </v-speed-dial>
     </v-col>
   </v-app-bar>
