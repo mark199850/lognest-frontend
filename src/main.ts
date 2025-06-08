@@ -5,6 +5,13 @@ import pinia from "./store";
 import "./styles/style.css"; // We'll replace this with SCSS later
 import "./styles/main.scss"; // Import your custom main SCSS file
 import { createVuetify, type ThemeDefinition } from "vuetify";
+import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
+import {
+  mdiAccountMultiple,
+  mdiMenu,
+  mdiPlus,
+  mdiViewDashboard,
+} from "@mdi/js";
 import * as components from "vuetify/components";
 import * as directives from "vuetify/directives";
 const app = createApp(App);
@@ -14,6 +21,7 @@ const lightCustom: ThemeDefinition = {
   colors: {
     background: "#E8E8EB",
     surface: "#E8E8EB",
+    surfacee: "#000000",
     "surface-bright": "#E8E8EB",
     "surface-light": "#FFFFFF",
     "surface-variant": "#424242",
@@ -133,6 +141,19 @@ const vuetify = createVuetify({
       lightCustom,
       darkCustom,
       oledCustom,
+    },
+  },
+  icons: {
+    defaultSet: "mdi",
+    aliases: {
+      ...aliases,
+      menu: mdiMenu,
+      dashboard: mdiViewDashboard,
+      clients: mdiAccountMultiple,
+      plus: mdiPlus,
+    },
+    sets: {
+      mdi,
     },
   },
   components,

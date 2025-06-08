@@ -13,7 +13,7 @@ const password = ref("");
 function login() {
   userStore.login(email.value, password.value);
   if (userStore.isAuthenticated) {
-    router.push("./userspace");
+    router.push("./dashboard");
   }
 }
 

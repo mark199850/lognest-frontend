@@ -38,6 +38,11 @@ const props = withDefaults(defineProps<CardProps>(), {
 <style scoped lang="scss">
 .card {
   padding: 12px !important;
+  align-self: center;
+  width: calc(100vw - 48px);
+  margin: 24px;
+  max-width: 600px;
+  overflow-y: auto;
 }
 
 .card-title {

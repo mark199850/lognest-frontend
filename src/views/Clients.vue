@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, ref, type Ref, computed } from "vue";
+import { ref, type Ref, computed } from "vue";
 import clientStore, { type Client } from "../store/clients";
 import Card from "../components/card.vue";
 
@@ -133,7 +133,7 @@ function saveEditedClient() {
         class="mb-16"
         color="primary"
         size="large"
-        icon="mdi-plus"
+        icon="$plus"
         variant="elevated"
         location="bottom right"
         fixed

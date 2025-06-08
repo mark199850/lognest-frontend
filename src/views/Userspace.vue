@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeMount, onUpdated, ref, type Ref } from "vue";
 import { useRouter } from "vue-router";
+import { useTheme } from "vuetify";
+
 const currentPage: Ref<string | undefined> = ref();
 const router = useRouter();
 function navigate(page: string) {
@@ -15,8 +17,6 @@ onBeforeMount(() => {
 onUpdated(() => {
   currentPage.value = router.currentRoute.value.name?.toString();
 });
-
-import { useTheme } from "vuetify";
 
 const theme = useTheme();
 
@@ -33,7 +33,7 @@ function toggleTheme() {
   </v-main>
   <v-app-bar class="bg-primary" location="bottom" elevation="12">
     <v-col cols="10">
-      <!-- <v-btn @click="toggleTheme">toggle theme</v-btn>-->
+      <!--<v-btn @click="toggleTheme">toggle theme</v-btn>-->
       <v-app-bar-title
         class="app-bar-title ml-1 text-h4 text-left font-weight-bold"
         >{{ currentPage }}</v-app-bar-title
@@ -51,7 +51,7 @@ function toggleTheme() {
             color="primary"
             v-bind="activatorProps"
             size="large"
-            icon="mdi-menu"
+            icon="$menu"
             variant="flat"
           ></v-fab>
         </template>
@@ -61,20 +61,18 @@ function toggleTheme() {
           class="text-h5 mb-6 mt-1 pa-2 h-5 bg-primary"
           @click="navigate('./dashboard')"
         >
-          Dashboard<v-icon class="mx-2" icon="mdi-view-dashboard"></v-icon>
+          Dashboard<v-icon class="fa-menu-icon mx-2" icon="$dashboard"></v-icon>
         </v-btn>
         <v-btn
           key="2"
           class="text-h5 my-1 pa-2 h-5 bg-primary"
           @click="navigate('./clients')"
-          >Clients</v-btn
-        >
+          >Clients<v-icon class="fa-menu-icon mx-2" icon="$clients"></v-icon
+        ></v-btn>
         <v-btn key="3" class="text-h5 my-1 pa-2 h-5 bg-primary"
-          >userspace page 3</v-btn
+          >Timetable (WIP)</v-btn
         >
-        <v-btn key="4" class="text-h5 my-1 pa-2 h-5 bg-primary"
-          >userspace page 4</v-btn
-        >
+        <v-btn key="4" class="text-h5 my-1 pa-2 h-5 bg-primary">page 4</v-btn>
       </v-speed-dial>
     </v-col>
   </v-app-bar>
@@ -95,5 +93,9 @@ function toggleTheme() {
 .v-btn {
   height: auto;
   border-radius: 50px;
+}
+
+.v-btn__content {
+  width: 100% !important;
 }
 </style>
